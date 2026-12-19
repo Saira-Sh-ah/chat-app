@@ -1,0 +1,82 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  padding: 15px 10px;
+  margin-inline: 400px;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+nav {
+  background-color: cadetblue;
+  padding: 15px 10px;
+  border-radius: 10px;
+  position: sticky;
+  top: 10px;
+}
+
+.chats {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 20px 0;
+  .chat {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    .user {
+      display: flex;
+      justify-content: flex-end;
+      background-color: rgba(169, 169, 169, 0.681);
+      margin-inline-start: auto;
+      border-radius: 10px;
+      width: fit-content;
+      padding: 10px;
+    }
+    .ai {
+      display: flex;
+      justify-content: flex-start;
+      background-color: rgba(169, 169, 169, 0.681);
+      margin-inline-start: auto;
+      border-radius: 10px;
+      width: 100%;
+      padding: 10px;
+    }
+  }
+}
+
+.prompt-box {
+  background-color: darkcyan;
+  position: sticky;
+  /* width: 100%; */
+  bottom: 10px;
+  border-radius: 10px;
+  padding: 5px;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  left: 0;
+  right: 0;
+
+  input {
+    width: 80%;
+    padding: 15px 10px;
+    border-radius: 10px;
+    border: none;
+  }
+  button {
+    width: 20%;
+    background-color: white;
+    border: none;
+    border-radius: 10px;
+  }
+}
+
+@media (width <= 1500px) {
+  body {
+    margin: 0;
+  }
+}
