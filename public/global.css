@@ -17,19 +17,21 @@ body {
 
 /* Navigation */
 nav {
-  background-color: #ffffff;
+  background-color: #ede5ff;
   padding: 16px 20px;
   border-radius: 14px;
   position: sticky;
   top: 10px;
   z-index: 10;
-  border: 1px solid #e8eaed;
+  border: 1px solid #e2d8fa;
   box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
 }
 
 nav h2 {
-  color: #287b78;
+  color: #7047c6;
   font-size: 22px;
+  font-weight: 750;
+  letter-spacing: -0.5px;
 }
 
 /* Chat area */
@@ -47,18 +49,23 @@ nav h2 {
   gap: 12px;
 }
 
+/* User message */
 .user {
   align-self: flex-end;
-  background-color: #d8eeeb;
+  background-color: #e9e1ff;
+  color: #38265e;
   border-radius: 16px 16px 4px 16px;
   max-width: 80%;
   padding: 12px 16px;
   overflow-wrap: anywhere;
+  line-height: 1.5;
 }
 
+/* AI message */
 .ai {
   align-self: flex-start;
   background-color: #ffffff;
+  color: #252a34;
   border: 1px solid #e8eaed;
   border-radius: 16px 16px 16px 4px;
   width: 100%;
@@ -85,6 +92,7 @@ nav h2 {
 
 .welcome h1 {
   font-size: 32px;
+  color: #7047c6;
 }
 
 .welcome p {
@@ -94,6 +102,7 @@ nav h2 {
 .welcome-question {
   font-weight: 600;
   margin-top: 8px;
+  color: #7047c6 !important;
 }
 
 /* Prompt area */
@@ -103,8 +112,8 @@ nav h2 {
   display: flex;
   gap: 10px;
   padding: 10px;
-  background-color: #ffffff;
-  border: 1px solid #e8eaed;
+  background-color: #ede5ff;
+  border: 1px solid #e2d8fa;
   border-radius: 14px;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
 }
@@ -112,9 +121,11 @@ nav h2 {
 .prompt-box select {
   max-width: 180px;
   padding: 10px;
-  border: 1px solid #ddd;
+  border: 1px solid #d8c9f5;
   border-radius: 10px;
-  background: white;
+  background: #ffffff;
+  color: #38265e;
+  cursor: pointer;
 }
 
 .prompt-box input {
@@ -122,32 +133,44 @@ nav h2 {
   min-width: 0;
   padding: 13px;
   border-radius: 10px;
-  border: 1px solid #ddd;
+  border: 1px solid #d8c9f5;
   outline: none;
+  background-color: #ffffff;
+  color: #252a34;
 }
 
 .prompt-box input:focus {
-  border-color: #287b78;
+  border-color: #9675dc;
+  box-shadow: 0 0 0 3px rgba(150, 117, 220, 0.15);
 }
 
 .prompt-box button {
   padding: 0 22px;
-  background-color: #287b78;
+  background-color: #7952cc;
   color: white;
   border: none;
   border-radius: 10px;
   cursor: pointer;
   font-weight: 600;
+  transition: background-color 0.2s ease;
 }
 
 .prompt-box button:hover {
-  background-color: #205f5d;
+  background-color: #603baf;
 }
 
 /* Mobile layout */
 @media (max-width: 600px) {
   body {
     padding: 10px;
+  }
+
+  nav h2 {
+    font-size: 20px;
+  }
+
+  .welcome {
+    min-height: 60vh;
   }
 
   .welcome h1 {

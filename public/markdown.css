@@ -1,9 +1,6 @@
-/*
-  Markdown styles for AI responses.
-  Usage: <div class="ai markdown-body"> ...html from marked... </div>
-  Everything is scoped to .markdown-body so it never leaks into the rest of the page.
-*/
-
+nav {
+  background-color: #F3EEFF;
+}
 .markdown-body {
   .markdown-body {
   --md-text: #1f2328;
@@ -29,7 +26,7 @@
   display: block;
 }
 
-/* ---------- Spacing between blocks ---------- */
+/* ---------- Spacing between blocks  */
 .markdown-body > *:first-child {
   margin-top: 0;
 }
@@ -48,7 +45,7 @@
   margin-block: 0 12px;
 }
 
-/* ---------- Headings ---------- */
+/* ---------- Headings  */
 .markdown-body h1,
 .markdown-body h2,
 .markdown-body h3,
