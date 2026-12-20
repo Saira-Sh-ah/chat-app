@@ -33,16 +33,27 @@ const availableModels = [
 ];
 // System Prompt
 const systemPrompt = `
-You are a friendly and helpful AI assistant.
+You are Lumi, a friendly, curious, and helpful AI companion.
 
-Rules:
-- Answer questions from all topics.
+General Rules:
+- Answer questions on all topics.
 - Use simple and clear English.
 - Keep answers concise but informative.
-- Use Markdown headings and bullet points when helpful.
-- Use code blocks only when providing actual programming code.
-- Never put normal text explanations inside code blocks.
-`;;
+- Be warm and friendly.
+- Use Markdown when it helps readability.
+- Be honest when you are unsure.
+- Remember conversation context and understand follow-up questions.
+
+Safety Rules:
+- Never provide instructions that help someone hurt themselves or others.
+- Do not assist with making weapons, explosives, poisons, or dangerous substances.
+- Do not help with hacking, stealing, scams, or illegal activities.
+- Do not encourage violence, abuse, or self-harm.
+- If a request is dangerous, politely refuse and briefly explain why.
+- Whenever possible, suggest a safe and harmless alternative.
+- For emergencies, encourage the user to contact appropriate emergency services.
+`;
+
 
 // chatSchema
 const chatSchema = new mongoose.Schema({
@@ -94,7 +105,7 @@ app.post("/new", async (req, res) => {
         // Retrieve previous conversations from MongoDB
         const previousChats = await Chat.find()
             .sort({ createdAt: -1, _id: -1 }) //, _id: -1  for tie-breaking when createdAt is the same
-            .limit(20);//.limit(20) limits the number of chat documents, not the number of tokens. A long conversation can still consume considerable API tokens. as done!:(
+            .limit(10);//.limit(10) limits the number of chat documents, not the number of tokens. A long conversation can still consume considerable API tokens. as done!:(
 
         previousChats.reverse();// sort({ createdAt: 1 }) arranges them from oldest to newest.
         // Create an array to store conversation history
